@@ -1,6 +1,0 @@
-CaseCapture Package Validator
-Copyright (c) 2026 Richard Theberge
-
-Permission is granted to use, copy, modify, and distribute this software for lawful purposes, provided that this copyright notice and permission notice are retained.
-
-THE SOFTWARE IS PROVIDED "AS IS", WITHOUT WARRANTY OF ANY KIND, EXPRESS OR IMPLIED, INCLUDING BUT NOT LIMITED TO WARRANTIES OF MERCHANTABILITY, FITNESS FOR A PARTICULAR PURPOSE, AND NONINFRINGEMENT.
