@@ -1,0 +1,106 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta http-equiv="Content-Security-Policy" content="default-src 'self' 'unsafe-inline'; connect-src 'none'; img-src 'self' data:; media-src 'none'; object-src 'none'; frame-src 'none'; base-uri 'none'; form-action 'none'">
+  <title>CaseCapture Package Validator</title>
+  <link rel="stylesheet" href="styles.css">
+</head>
+<body>
+  <main class="shell">
+    <header class="hero">
+      <div>
+        <p class="eyebrow">CASECAPTURE OSINT</p>
+        <h1>Package Validator</h1>
+        <p class="lede">Offline verification of CaseCapture evidence ZIP files. Selected files are processed locally in this browser and are not uploaded.</p>
+      </div>
+      <div class="version">Validator 0.1.0</div>
+    </header>
+
+    <section class="panel" aria-labelledby="select-heading">
+      <h2 id="select-heading">Select evidence package</h2>
+      <div class="field-grid">
+        <label class="field">
+          <span>CaseCapture evidence ZIP <strong>required</strong></span>
+          <input id="zipFile" type="file" accept=".zip,application/zip">
+        </label>
+        <label class="field">
+          <span>Companion SHA-256 file <em>optional</em></span>
+          <input id="hashFile" type="file" accept=".txt,.sha256,text/plain">
+        </label>
+      </div>
+      <div class="actions">
+        <button id="validateButton" class="primary" type="button">Validate package</button>
+        <button id="resetButton" type="button">Reset</button>
+      </div>
+      <p id="compatibility" class="compatibility"></p>
+    </section>
+
+    <section id="progressPanel" class="panel hidden" aria-live="polite">
+      <h2>Validation progress</h2>
+      <progress id="progress" max="100" value="0"></progress>
+      <p id="progressText">Preparing…</p>
+    </section>
+
+    <section id="resultsPanel" class="panel hidden" aria-labelledby="resultHeading">
+      <div class="result-header">
+        <div>
+          <p id="resultKicker" class="eyebrow">RESULT</p>
+          <h2 id="resultHeading">Validation result</h2>
+          <p id="resultSummary"></p>
+        </div>
+        <div id="resultBadge" class="badge">NOT RUN</div>
+      </div>
+
+      <div id="metrics" class="metrics"></div>
+
+      <h3>Package details</h3>
+      <dl id="packageDetails" class="details"></dl>
+
+      <h3>Artifact verification</h3>
+      <div class="table-wrap">
+        <table>
+          <thead>
+            <tr>
+              <th>Status</th>
+              <th>Artifact</th>
+              <th>Expected SHA-256</th>
+              <th>Calculated SHA-256</th>
+            </tr>
+          </thead>
+          <tbody id="artifactRows"></tbody>
+        </table>
+      </div>
+
+      <div class="two-column">
+        <section>
+          <h3>Warnings</h3>
+          <ul id="warnings" class="message-list"></ul>
+        </section>
+        <section>
+          <h3>Errors</h3>
+          <ul id="errors" class="message-list"></ul>
+        </section>
+      </div>
+
+      <div class="actions">
+        <button id="saveHtmlButton" type="button" disabled>Save HTML report</button>
+        <button id="saveJsonButton" type="button" disabled>Save JSON report</button>
+      </div>
+    </section>
+
+    <section class="panel notice">
+      <h2>What a passing result means</h2>
+      <p>A passing result confirms that the selected package is internally consistent with the SHA-256 values stored in its manifest, and with the separate ZIP checksum when one is supplied. It does not independently authenticate the original online content, account owner, author, website operator, investigator, or system time.</p>
+    </section>
+
+    <footer>
+      <span>Static offline application</span>
+      <span>No installation or administrator privileges required</span>
+      <span>No network connections permitted by application policy</span>
+    </footer>
+  </main>
+  <script src="validator.js"></script>
+</body>
+</html>
